@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        html, body {
+            color: white;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+        }
+
+        /* .main {
+            display: block;
+            width: 100%;
+            height: 100%;
+            font-weight: 400;
+            transition: 0.5s ease;
+            align-items: center;
+            justify-content: center;
+        } */
+
+        .main {
+            width: 100%;
+            height: 100%;
+            font-weight: 400;
+            transition: 0.5s ease;
+            align-items: center;
+            justify-content: center;
+            display: block;
+        }
+
+
+        .showcase.active {
+            right: 300px;
+        }
+
+        /* Adding transform to the X */
+        .hamburger-btn.close {
+            transform: rotate(180deg);
+        }
+
+        .hamburger-btn.close .btn-line {
+            background: black;
+        }
+
+        /* Styling the hamburger button */
+        .hamburger-btn {
+            position: fixed;
+            z-index: 3000;
+            right: 35px;
+            top: 35px;
+            cursor: pointer;
+            transition: all 0.5s ease-out;
+        }
+
+        /* Styling the hamburger lines */
+        .hamburger-btn .btn-line {
+            z-index: 2000;
+            background:white;
+            margin: 0 0 5px 0;
+            width: 28px;
+            height: 3px;
+            margin: 0 0 5px 0;
+            transition: all 0.5s ease-out;
+        }
+
+        /* Styling the three lines to make it an X */
+        .hamburger-btn.close .btn-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger-btn.close .btn-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.close .btn-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .showcase header {
+            top: 0;
+            left: 0;
+            /* width: 100%; */
+            padding: 0px 100px;
+            /* z-index: 1000; */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .main.show {
+            /*transform: translateX(-300px);*/
+            right: 0;
+        }
+
+         #typeWriterSpot {
+            font-size: 34px;
+            position: fixed; /* So left/bottom take effect */
+            left: 300px;
+            bottom: 275px;
+            color: white;
+            white-space: pre;
+            
+        }
+
+        .menu {
+            position: fixed;
+            top: 0;
+            right: -300px; /* hidden offscreen */
+            width: 300px;
+            height: 100%;
+            background: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: right 0.5s ease; /* smooth sliding */
+            overflow: hidden;
+        }
+
+        .menu.show {
+            right: 0; /* slide in */
+        }
+
+        .menu ul {
+            width: 100%;
+            list-style: none;
+            text-align: center;
+        }
+
+        .menu ul li a {
+            display: inline-block;
+            max-width: 100%;
+            text-decoration: none;
+            font-size: 24px;
+            color: #111;
+            transition: letter-spacing 0.35s ease, color 0.35s ease;
+            transition: 0.35s;
+            white-space: nowrap;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .menu ul li a:hover {
+            color: #03a9f4;
+            letter-spacing: 6px;
+        }
+
+        /* Styling the position of the menu ic
+
+        /* Adding a transition delay 
+          to the 4 items in the 
+          navigation menu */
+        .nav-item:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .nav-item:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .nav-item:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .nav-item:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+    </style>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Brian Donnoe - Contact</title>
+</head>
+<body>
+
+
+    <!--<section id="experience" class="bg-gradient-to-b to-gray-800 from-black w-full text-white md:h-full pt-8 pb-20 lg:px-12"><article class="max-w-screen-lg p-4 mx-auto justify-center w-full h-full"><div><p class="text-4xl font-bold inline border-b-4 border-gray-500">Experience</p></div><div class="container z-0 mx-auto px-4 md:px-20 py-12"><div class="mb-8 flex items-start"><div class="mr-4 flex-shrink-0"><div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div></div><div class="pl-2"><h3 class="text-xl font-semibold">Software Development Engineer</h3><p class="text-gray-600">Tokyo Electron</p><p class="text-gray-500 text-sm">Dec 2022 – Present</p><ul class="mt-2 list-disc list-inside"><li class="text-base">Deliver, maintain, and enhance key features for mission-critical global enterprise web applications.</li><li class="text-base">Designed and implemented a new system status tracking system to manage up and downtime visibility.</li><li class="text-base">Modernized legacy applications by migrating them to cutting-edge frameworks and libraries, significantly improving performance and maintainability.</li><li class="text-base">Proactively identify, troubleshoot, and rapidly resolve critical issues to minimize disruptions and ensure seamless performance.</li><li class="text-base">Work within Agile development methodologies, including Scrum and Kanban.</li><li class="text-base">Primary Technologies: JavaScript, React, Java EE, OutSystems, Boomi, SQL.</li></ul></div></div><div class="mb-8 flex items-start"><div class="mr-4 flex-shrink-0"><div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div></div><div class="pl-2"><h3 class="text-xl font-semibold">Contract Software Engineer, Community Mentor</h3><p class="text-gray-600">100Devs</p><p class="text-gray-500 text-sm">Jan 2022 – Dec 2022</p><ul class="mt-2 list-disc list-inside"><li class="text-base">Worked with students to help them learn and grow as developers.</li><li class="text-base">Provided mentorship and guidance to help students build their portfolios.</li><li class="text-base">Developed and maintained web applications for the 100Devs community.</li><li class="text-base">Primary Technologies: JavaScript, React, NextJS, NodeJS, MongoDB, Express.</li></ul></div></div><div class="mb-8 flex items-start"><div class="mr-4 flex-shrink-0"><div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div></div><div class="pl-2"><h3 class="text-xl font-semibold">Freelance Software Engineer</h3><p class="text-gray-600">Self-Employed</p><p class="text-gray-500 text-sm">Jan 2021 – Present</p><ul class="mt-2 list-disc list-inside"><li class="text-base">Built, maintained, and enhanced dynamic web applications tailored to diverse client needs.</li><li class="text-base">Collaborated closely with clients to identify requirements, solve critical challenges, and deliver impactful full-stack solutions.</li><li class="text-base">Provided ongoing support and maintenance for existing applications.</li><li class="text-base">Primary Technologies: Javascript, React, NextJS, NodeJS, MongoDB, Express.</li></ul></div></div><div class="mb-8 flex items-start"><div class="mr-4 flex-shrink-0"><div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div></div><div class="pl-2"><h3 class="text-xl font-semibold">Community Organizer</h3><p class="text-gray-600">Code CoOp Austin</p><p class="text-gray-500 text-sm">Dec 2024 – Present</p><ul class="mt-2 list-disc list-inside"><li class="text-base">Organized and led community events to promote coding and technology education.</li><li class="text-base">Collaborated with local organizations to provide resources and support for underrepresented groups in tech.</li><li class="text-base">Held workshops and training sessions to help individuals learn coding skills.</li></ul></div></div></div></article></section>
+
+    <div class="main py-20 bg-gradient-to-b from-black to-gray-800 flex items-center justify-center text-white">-->
+        <!-- <section class="py-20 bg-gradient-to-b from-gray-800 to-black text-white">
+  <article class="max-w-screen-lg mx-auto px-4 md:px-20">
+        <div><p class="text-4xl font-bold inline border-b-4 border-gray-500">-->
+            
+            <div class="main">
+    <section id="experience" class="bg-gradient-to-b to-gray-800 from-black w-full text-white md-h-full pt-8 pb-20 lg:px-12">
+       <!-- <article class="max-w-screen-lg p-4 mx-auto justify-center w-full h-full">-->
+            <div style="margin-top: 100px; margin-bottom: 250px;">
+                <p class="text-4xl font-bold inline border-b-4 border-gray-500">Experience</p>
+            </div>
+
+           <div class="container z-0 mx-auto px-4 md:px-20 py-12">
+                <!--<div class="project-card bg-zinc-900 rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">-->
+                <div style="margin: 40px;" class="mb-8 flex items-start" data-aos="fade-left" data-aos-delay="300">
+                    <div class="mr-4 flex-shrink-0">
+                        <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div>
+                    </div>
+                    <div class="pl-2">
+                        <h3 class="text-xl font-semibold">Software Engineer for Garrett Sports</h3>
+                        <p class="text-gray-600">Heaton Media Group</p>
+                        <p class="text-gray-500 text-sm">October 2024 – February 2025</p>
+                        <ul class="mt-2 list-disc list-inside">
+                            <li class="text-base">Developed summary dashboard pages in the Garrett Sports App’s admin panel to display key data for administrators, improving usability and navigation.</li>
+                            <li class="text-base">Implemented a secure PDF upload form integrated with Azure Blob Storage, enabling administrators to store and manage documents directly from the app.</li>
+                            <li class="text-base">Primary Technologies: C#, ASP.NET MVC/Core, JavaScript, Azure Blob Storage</li>
+                        </ul>
+                    </div>
+                </div>
+                <!--</div>-->
+
+                <!--<div class="project-card bg-zinc-900 rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">-->
+                <div style="margin: 40px;" class="mb-8 flex items-start" data-aos="fade-right" data-aos-delay="300">
+                    <div class="mr-4 flex-shrink-0">
+                        <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div>
+                    </div><div class="pl-2">
+                            <h3 class="text-xl font-semibold">AI Writing Evaluator</h3>
+                            <p class="text-gray-600">Outlier</p>
+                            <p class="text-gray-500 text-sm">May 2024 – Present</p>
+                            <ul class="mt-2 list-disc list-inside">
+                                <li class="text-base">Evaluate AI bot responses to user prompts for accuracy, instruction following, writing quality, and safety.</li>
+                            </ul>
+                        </div>
+                </div>
+                <!--</div>-->
+
+
+                    <!--<div class="project-card bg-zinc-900 rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">-->
+                            <div style="margin: 40px;" class="mb-8 flex items-start" data-aos="fade-left" data-aos-delay="300">
+                                <div class="mr-4 flex-shrink-0">
+                                    <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div></div>
+                                    <div class="pl-2">
+                                        <h3 class="text-xl font-semibold">Android Engineer</h3>
+                                        <p class="text-gray-600">TIAA</p>
+                                        <p class="text-gray-500 text-sm">May 2022 – January 2023</p>
+                                        <ul class="mt-2 list-disc list-inside">
+                                            <li class="text-base">Upgraded multiple sections of the TIAA Mobile Android App, primarily using Kotlin, with some Java.  Collaborated within 
+                                                an MVVM architecture, improving code quality and maintainability.  Rewrote butterknife code to view binding in several 
+                                                fragments.  Utilized SourceTree and GitLab for version control and Splunk for data analysis.</li>
+                                            <li class="text-base">Enhanced API calls to adapt to updated API versions, including implementing mock data for resilience. Implemented 
+                                                critical checks for dollar amounts and share quantities on the purchase screen. Assisted in resolving bugs and crashes 
+                                                within the brokerage section. Contributed briefly to UI adjustments and bug fixes in the Beneficiary section.</li>
+                                            <li class="text-base">Primary Technologies: Android Studio, Kotlin, Java, SourceTree, GitLab, Postman, Kanban, Jenkins, Splunk, Espresso, MVVM, JetPack Libraries</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                               <!-- </div>-->
+
+
+
+
+                                <div style="margin: 40px;" class="mb-8 flex items-start" data-aos="fade-right" data-aos-delay="300">
+                                    <div class="mr-4 flex-shrink-0">
+                                        <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2">
+
+                                        </div></div><div class="pl-2"><h3 class="text-xl font-semibold">Android Engineer</h3>
+                                            <p class="text-gray-600">Charles Schwab</p>
+                                            <p class="text-gray-500 text-sm">November 2021 – March 2022</p>
+                                            <ul class="mt-2 list-disc list-inside">
+                                                <li class="text-base">Used Kotlin and Java on Trade Alert screen, implementing dynamic navigation and drop-down menus. Implemented 
+                                Kotlin validations for text input fields. Conducted API testing using Postman and used Cucumber/Gherkin tests.</li>
+                                <li class="text-base">Primary Technologies: Android Studio, Kotlin, Java, SourceTree, Postman, Jira, Gherkin, Cucumber, MVVM, JetPack Libraries</li>
+                                            </ul>
+
+                                        </div>
+                                    </div>
+
+                    <!--<section class="py-20 bg-gradient-to-b from-gray-800 to-black flex items-center justify-center text-white">
+        <div class="w-3/5">
+            <div class="project-card bg-zinc-900 rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">-->
+                <div style="margin: 40px;" class="mb-8 flex items-start" data-aos="fade-left" data-aos-delay="300">
+                        <div class="mr-4 flex-shrink-0">
+                            <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div></div>
+                    <div class="pl-2"><h3 class="text-xl font-semibold">Android Engineering Placement</h3>
+                        <p class="text-gray-600">Rave Business Systems</p><p class="text-gray-500 text-sm">August 2021 – March 2023</p>
+                    <ul class="mt-2 list-disc list-inside">
+                        <li class="text-base">Rave Business Systems took graduates of various bootcamps, and got them trained in Android engeering using Kotlin.  
+                            Rave then got them placed into various Android engineering projects.  It was through them that I got placed in the 
+                            Android projects at Charles Schwab and TIAA. </li>
+                    </ul>
+                    </div>
+                </div>
+            <!-- </div> -->
+
+              <div style="margin: 40px;" class="mb-8 flex items-start" data-aos="fade-right" data-aos-delay="300">
+                        <div class="mr-4 flex-shrink-0">
+                            <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div></div>
+                    <div class="pl-2"><h3 class="text-xl font-semibold">Front Desk Clerk</h3>
+                        <p class="text-gray-600">Woodspring Suites</p><p class="text-gray-500 text-sm">May 2020 – July 2021</p>
+                    <ul class="mt-2 list-disc list-inside">
+                        <li class="text-base">Provided outstanding customer service to guests of the hotel, conducted financial transactions as necessary, checked 
+                            guests into and out of hotel, folded laundry, cleaned floors and other areas of the hotel</li>
+                    </ul>
+                    </div>
+                </div>
+
+
+
+                <div style="margin: 40px;" class="mb-8 flex items-start" data-aos="fade-left" data-aos-delay="300">
+                        <div class="mr-4 flex-shrink-0">
+                            <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div></div>
+                    <div class="pl-2"><h3 class="text-xl font-semibold">Front Desk Clerk</h3>
+                        <p class="text-gray-600">Suburban Extended Stay Hotel</p><p class="text-gray-500 text-sm">March 2012 - April 2015 & December 2016 - March 2020</p>
+                    <ul class="mt-2 list-disc list-inside">
+                        <li class="text-base">Provided outstanding customer service to guests of the hotel, conducted financial transactions as necessary, checked 
+                            guests into and out of hotel, folded laundry, cleaned floors and other areas of the hotel</li>
+                    </ul>
+                    </div>
+                </div>
+
+
+                <div style="margin: 40px;" class="mb-8 flex items-start" data-aos="fade-right" data-aos-delay="300">
+                        <div class="mr-4 flex-shrink-0">
+                            <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div></div>
+                    <div class="pl-2"><h3 class="text-xl font-semibold">Product Configuration Architect</h3>
+                        <p class="text-gray-600">Allegion</p><p class="text-gray-500 text-sm">January 2017 - August 2017</p>
+                    <ul class="mt-2 list-disc list-inside">
+                        <li class="text-base">Used Experlogix software to construct lock models that were later used by customer service agents.</li>
+                        <li class="text-base">Tested out my partner's models for accuracy. </li>
+                        <li class="text-base">Used a special server to test our models. </li>
+                    </ul>
+                    </div>
+                </div>  
+                
+                <div style="margin: 40px;" class="mb-8 flex items-start" data-aos="fade-left" data-aos-delay="300">
+                        <div class="mr-4 flex-shrink-0">
+                            <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2">
+                            </div>
+                        </div>
+                    <div class="pl-2"><h3 class="text-xl font-semibold">Consultant</h3>
+                        <p class="text-gray-600">Moser Consulting</p><p class="text-gray-500 text-sm">April 2015 - October 2016</p>
+                    <ul class="mt-2 list-disc list-inside">
+                        <li class="text-base">Copied and pasted HMTL and CSS scripts to be used by customer service agents at a government healthcare agency.</li>
+                        <li class="text-base">Used git for version control</li>
+                    </ul>
+                    </div>
+                </div> 
+               </div>
+
+                        <a href="./contact.html">
+        <button class="group text-white bg-cyan-600 mt-6 mx-auto px-6 py-3 my-2 flex items-center rounded-md accent-color cursor-pointer">Contact Me!<span class="group-hover:rotate-90 duration-300 pl-1">
+                    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16" class="ml-1" height="20" width="20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z">
+
+                            </path>
+                        </svg>
+            </span>
+        </button>
+    </a>            
+                     
+            <div class="flex justify-center">
+                <a href="mailto:bedonnoe@hotmail.com"
+                class="inline-block text-center text-lg text-white mt-3 ml-200 hover:text-cyan-400 transition">bedonnoe@hotmail.com</a>
+            </div>
+           
+            </section>
+                        </div>
+    
+
+
+ <!-- Garrett Sports
+  <section class="py-20 bg-gradient-to-b from-black to-gray-800 flex items-center justify-center text-white">
+    <div class="w-3/5">
+      <div class="project-card bg-zinc-900 rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="mb-8 flex items-start">
+          <div class="mr-4 flex-shrink-0">
+            <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div>
+          </div>
+          <div class="pl-2">
+            <h3 class="text-xl font-semibold">Software Engineer for Garrett Sports</h3>
+            <p class="text-gray-600">Heaton Media Group</p>
+            <p class="text-gray-500 text-sm">November 2024 – February 2025</p>
+            <ul class="mt-2 list-disc list-inside">
+              <li class="text-base">Put together some summary pages for the admin panel of the Garrett Sports App.</li>
+              <li class="text-base">Created a form for uploading PDF documents to Azure.</li>
+              <li class="text-base">Primary Technologies: C#, ASP.NET, JavaScript, Azure</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- Outlier -->
+  <!-- <section class="py-20 bg-gradient-to-b from-gray-800 to-black flex items-center justify-center text-white">
+    <div class="w-3/5">
+      <div class="project-card bg-zinc-900 rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="mb-8 flex items-start">
+          <div class="mr-4 flex-shrink-0">
+            <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div>
+          </div>
+          <div class="pl-2">
+            <h3 class="text-xl font-semibold">AI Writing Evaluator</h3>
+            <p class="text-gray-600">Outlier</p>
+            <p class="text-gray-500 text-sm">May 2024 – Present</p>
+            <ul class="mt-2 list-disc list-inside">
+              <li class="text-base">Evaluate AI bot responses to user prompts for accuracy, instruction following, writing quality, and safety.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+
+
+                <!-- <section class="py-20 bg-gradient-to-b from-gray-800 to-black flex items-center justify-center text-white">
+        <div class="w-3/5">
+            <div class="project-card bg-zinc-900 rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="mb-8 flex items-start">
+                        <div class="mr-4 flex-shrink-0">
+                            <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div></div>
+                    <div class="pl-2"><h3 class="text-xl font-semibold">Android Engineer</h3>
+                        <p class="text-gray-600">TIAA</p><p class="text-gray-500 text-sm">May 2022 – January 2023</p>
+                    <ul class="mt-2 list-disc list-inside">
+                        <li class="text-base">Upgraded multiple sections of the TIAA Mobile Android App, primarily using Kotlin, with some Java.  Collaborated within 
+                                an MVVM architecture, improving code quality and maintainability.  Rewrote butterknife code to view binding in several 
+                                fragments.  Utilized SourceTree and GitLab for version control and Splunk for data analysis.</li>
+                        <li class="text-base">Enhanced API calls to adapt to updated API versions, including implementing mock data for resilience. Implemented 
+                                critical checks for dollar amounts and share quantities on the purchase screen. Assisted in resolving bugs and crashes 
+                                within the brokerage section. Contributed briefly to UI adjustments and bug fixes in the Beneficiary section.</li>
+                        <li class="text-base">Primary Technologies: Android Studio, Kotlin, Java, SourceTree, GitLab, Postman, Jira, Jenkins, Splunk, Espresso, MVVM, JetPack Libraries</li>
+                    </ul>
+                </div>
+                </div>
+                </div>
+                </div>
+                </section> -->
+                
+
+
+
+                <!-- <section class="py-20 bg-gradient-to-b from-black to-gray-800 flex items-center justify-center text-white">
+        <div class="w-3/5">
+            <div class="project-card bg-zinc-900 rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="mb-8 flex items-start">
+                        <div class="mr-4 flex-shrink-0">
+                            <div class="bg-accent w-4 h-4 rounded-full border-2 border-white translate-x-2"></div></div>
+                    <div class="pl-2"><h3 class="text-xl font-semibold">Android Engineer</h3>
+                        <p class="text-gray-600">Charles Schwab</p><p class="text-gray-500 text-sm">November 2021 – March 2022</p>
+                    <ul class="mt-2 list-disc list-inside">
+                        <li class="text-base">Used Kotlin and Java on Trade Alert screen, implementing dynamic navigation and drop-down menus. Implemented 
+                                Kotlin validations for text input fields. Conducted API testing using Postman and used Cucumber/Gherkin tests.</li>
+                    </ul>
+                    </div>
+                </div>
+                </div>
+                </div>
+                </section> -->
+            
+        <div class="hamburger-btn">
+            <div class="btn-line"></div>
+            <div class="btn-line"></div>
+            <div class="btn-line"></div>
+        </div>
+
+    <div class="menu">
+         <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./experience.html">Experience</a></li>
+            <li><a href="./projects.html">Projects</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,   // animation duration in ms
+    once: true,       // whether animation should happen only once
+  });
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+     <script>
+        // Select dom items
+        const hamburgerBtn =
+            document.querySelector(".hamburger-btn");
+
+        const menu =
+            document.querySelector(".menu");
+
+        const main =
+            document.querySelector(".main");
+
+        // Set the initial state of the menu
+        let showMenu = false;
+
+        hamburgerBtn.addEventListener("click", (e) => {
+            console.log("hi");
+            toggleMenu(e);
+        });
+
+        function toggleMenu() {
+            if (!showMenu) {
+                hamburgerBtn.classList.add("close");
+                menu.classList.add("show");
+                main.classList.add("show");
+                showMenu = true;
+            } else {
+                hamburgerBtn.classList.remove("close");
+                menu.classList.remove("show");
+
+                // Reset the menu state
+                showMenu = false;
+            }
+        }
+
+    main.addEventListener("click", () => {
+            if(showMenu) {
+                hamburgerBtn.classList.remove("close");
+                menu.classList.remove("show");
+                main.classList.remove("show");
+                showMenu = false;
+            }
+        });
+
+        </script>
+
+        <section class="hidden lg:flex flex-col top-[35%] left-0 fixed">
+        <ul>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="https://www.linkedin.com/in/brian-donnoe/"
+                    class="flex justify-between items-center text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                    <span class="ml-2">LinkedIn</span>
+                <svg fill="currentColor" viewBox="0 0 448 512" class="h-6 w-6">
+                    <path d="M100.3 480H7V180.9h93.3V480zM53.6 140.1C24 140.1 0 116.1 0 
+                        86.5S24 33 53.6 33 107.2 57 107.2 86.5 83.2 140.1 53.6 140.1zM447.9 
+                        480h-92.4V329.6c0-35.9-.7-82.1-50-82.1-50.1 0-57.8 39.1-57.8 
+                        79.6V480h-92.4V180.9h88.6v40.9h1.3c12.3-23.4 42.3-48 87.1-48 
+                        93.1 0 110.3 61.3 110.3 141V480z"/>
+                </svg>
+                </a>
+            </li>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="https://github.com/dunow0033"
+                    class="flex justify-between items-center text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">GitHub</span>
+                <svg fill="currentColor" viewBox="0 0 496 512" class="h-6 w-6">
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 
+                    3.6-2.9.3-5.2-1.3-5.2-3.3 0-2 2.3-3.6 
+                    5.2-3.6 2.9-.3 5.2 1.3 5.2 3.3zm-33.5-6.9c-.7 
+                    2 1.3 4.3 4.3 5.2 3.3.7 6.9-.3 
+                    7.6-2.3.7-2-1.3-4.3-4.3-5.2-3-.7-6.6.3-7.6 
+                    2.3zm45.2-1.6c-2.9.7-4.9 2.9-4.3 
+                    5.2.7 2 3.6 3 6.6 2.3 2.9-.7 4.9-2.9 
+                    4.3-5.2-.7-2-3.6-3-6.6-2.3zM248 
+                    8C111 8 0 119 0 256c0 110.5 69.8 
+                    204.1 166.5 237.2 12.2 2.3 16.5-5.2 
+                    16.5-11.5v-39.8c-67.7 14.6-82-32.6-82-32.6-11-28.7-26.8-36.1-26.8-36.1-21.9-15.3 
+                    1.6-15.1 1.6-15.1 24.3 1.6 37.1 24.9 
+                    37.1 24.9 21.5 36.6 56.3 26.1 
+                    70.1 19.9 2.1-15.6 8.4-26.1 
+                    15.4-32.1-54-6.1-110.8-27.1-110.8-120.6 
+                    0-26.6 9.5-48.6 24.9-65.9-2.4-6.1-10.8-30.8 
+                    2.4-64.1 0 0 20.3-6.5 66.5 25 19.3-5.4 
+                    40-8.1 60.5-8.1s41.2 2.7 60.5 
+                    8.1c46.2-31.5 66.5-25 66.5-25 
+                    13.2 33.3 4.8 58 2.4 64.1 
+                    15.4 17.3 24.9 39.3 24.9 65.9 
+                    0 93.7-56.8 114.5-110.9 
+                    120.6 8.7 7.5 16.3 22.3 
+                    16.3 45.1v66.8c0 6.3 4.3 13.8 
+                    16.5 11.5C426.2 460.1 496 
+                    366.5 496 256 496 119 385 
+                    8 248 8z"/>
+                </svg>
+                </a>
+            </li>
+             <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="mailto:bedonnoe@hotmail.com"
+                    class="flex justify-between items-center text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">Email</span>
+                <svg stroke="currentColor" 
+                    fill="none" 
+                    viewBox="0 0 24 24"
+                    class="w-6 h-6" 
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" 
+                        stroke-linejoin="round" 
+                        stroke-width="2" 
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                </a>
+            </li>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="#"
+                    class="flex justify-between items-center text-white hover:text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">Resume</span>
+                <svg stroke="currentColor" 
+                    fill="none" 
+                    viewBox="0 0 24 24"
+                    class="w-6 h-6" 
+                    height="30"
+                    width="30"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"></path>
+                </svg>
+                </a>
+            </li>
+            </ul>
+    </section>
+</body>
+</html>

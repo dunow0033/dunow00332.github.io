@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            /*height: 100%;*/
+            width: 100%;
+        }
+
+        .main {
+
+            color: eggshell;
+            font-family: 'Inter', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 25px;
+            font-weight: 600;
+            line-height: 1.6;
+            /*color: #f5f5f5;*/
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            padding: 50px;
+            box-sizing: border-box;
+            transition: transform 0.5s ease;
+            z-index: 1000;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            text-align: left;
+            gap: 30px;
+        }
+
+        .main .text-content {
+            margin: 50px;           
+            max-width: 1200px;
+        }
+
+        .main.shifted {
+            padding-right: 330px;
+            transition: padding-right 0.5s ease;
+        }
+
+        .main img {
+            display: block;
+            margin: 0;
+            margin-left: 30px;
+            width: 370px;
+            height: 500px;
+            /*align-items: center;*/
+        }
+
+        .showcase.active {
+            right: 300px;
+        }
+
+        /* Adding transform to the X */
+        .hamburger-btn.close {
+            transform: rotate(180deg);
+        }
+
+        .hamburger-btn.close .btn-line {
+            background: black;
+            /*visibility: visible;*/
+        }
+
+        /* Styling the hamburger button */
+        .hamburger-btn {
+            position: absolute;
+            z-index: 3000;
+            right: 35px;
+            top: 35px;
+            cursor: pointer;
+            transition: all 0.5s ease-out;
+        }
+
+        /* Styling the hamburger lines */
+        .hamburger-btn .btn-line {
+            z-index: 2000;
+            background:white;
+            margin: 0 0 5px 0;
+            width: 28px;
+            height: 3px;
+            margin: 0 0 5px 0;
+            transition: all 0.5s ease-out;
+        }
+
+        /* Styling the three lines to make it an X */
+        .hamburger-btn.close .btn-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger-btn.close .btn-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.close .btn-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .showcase header {
+            top: 0;
+            left: 0;
+            padding: 0px 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .main.show {
+            /*transform: translateX(-300px);*/
+            right: 0;
+        }
+
+        .menu {
+            position: fixed;
+            top: 0;
+            right: -300px; /* hidden offscreen */
+            width: 300px;
+            height: 100%;
+            background: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: right 0.5s ease; /* smooth sliding */
+            overflow: hidden;
+        }
+
+        .menu.show {
+            right: 0; /* slide in */
+        }
+
+        .menu ul {
+            width: 100%;
+            list-style: none;
+            text-align: center;
+        }
+
+        .menu ul li a {
+            display: inline-block;
+            max-width: 100%;
+            text-decoration: none;
+            font-size: 24px;
+            color: #111;
+            transition: letter-spacing 0.35s ease, color 0.35s ease;
+            transition: 0.35s;
+            white-space: nowrap;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .menu ul li a:hover {
+            color: #03a9f4;
+            /*transform: scale(1.1);*/
+            letter-spacing: 6px;
+        }
+
+        /* Styling the position of the menu ic
+
+        /* Adding a transition delay 
+          to the 4 items in the 
+          navigation menu */
+        .nav-item:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .nav-item:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .nav-item:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .nav-item:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+    </style>
+<script src="https://cdn.tailwindcss.com"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Brian Donnoe - About</title>
+</head>
+<body>
+
+    <div class="main bg-gradient-to-b to-gray-800 from-black text-white">
+            <div class="flex flex-col md:flex-row flex-grow">
+            <img src="img/me.jpg" alt="Brian Donnoe" />
+      
+        <div class="text-content flex-grow">     
+        <p>I’m a dynamic software engineer with a strong foundation in computer science and hands-on experience building reliable, 
+            user-focused applications. I specialize in turning ideas into functional, high-quality software, with expertise in 
+            technologies like C#, ASP.NET, JavaScript, React, SQL, Entity Framework, SQL Server.
+        </p>
+
+        <br />
+        <br />
+        <p>I thrive in collaborative environments, enjoy problem-solving with others, and bring both technical skills and clear 
+            communication to every project. Whether you need a freelance developer to bring a project to life or a team member 
+            who contributes right away, I’m excited to help deliver results.</p>
+            <br />
+            <br />
+             <p>Let’s connect — I’d love to talk about how I can support your next project.</p>
+             <br />
+                <a href="./contact.html">
+                <button class="group text-white bg-cyan-600 mt-6 mx-auto px-6 py-3 my-2 flex items-center rounded-md accent-color cursor-pointer">Contact Me!<span class="group-hover:rotate-90 duration-300 pl-1">
+                    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16" class="ml-1" height="20" width="20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z">
+
+                            </path>
+                        </svg>
+                    </span>
+            </button></a>            
+                     
+            <div class="flex justify-center">
+                <a href="mailto:bedonnoe@hotmail.com"
+                class="inline-block text-center text-lg text-white mt-3 ml-200 hover:text-cyan-400 transition">bedonnoe@hotmail.com</a>
+            </div>
+                    
+            </div>
+    </div>
+    </div>
+
+    <!-- <div id="forFreelanceClients">
+        I’m a versatile software engineer who helps clients bring their ideas to life with reliable, high-quality code. With a strong foundation in computer science and experience across [insert 2–3 of your strongest skills — e.g., .NET, Python, React], I build software that’s not only functional but also designed to scale with your needs.
+
+        I take pride in clear communication and collaborative problem-solving — making sure you’re involved at every step so the end product matches your vision. Whether it’s a new app, a feature fix, or an ongoing project, I approach every challenge with creativity and precision.
+
+        If you’re looking for someone who can combine technical expertise with a team-first mindset, let’s connect and make your project a success.
+    </div> -->
+
+
+<!-- <div id="forRecruiters">
+    Dynamic software engineer with a strong foundation in computer science and a proven ability to develop reliable, user-focused applications. Adept in [insert a few key languages/frameworks], with a demonstrated passion for continuous learning and applying new technologies.
+
+    Skilled at working in collaborative environments, contributing to high-performing teams, and communicating complex ideas clearly to both technical and non-technical stakeholders.
+
+Currently seeking opportunities to contribute to impactful projects where I can leverage my technical skills, problem-solving ability, and dedication to building high-quality software solutions.
+</div> -->
+
+<div class="hamburger-btn">
+            <div class="btn-line"></div>
+            <div class="btn-line"></div>
+            <div class="btn-line"></div>
+        </div>
+
+    <div class="menu">
+        <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./experience.html">Experience</a></li>
+            <li><a href="./projects.html">Projects</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+        </ul>
+    </div>
+    <section class="hidden lg:flex flex-col top-[35%] left-0 fixed">
+        <ul>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="https://www.linkedin.com/in/brian-donnoe/"
+                    class="flex justify-between items-center text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                    <span class="ml-2">LinkedIn</span>
+                <svg fill="currentColor" viewBox="0 0 448 512" class="h-6 w-6">
+                    <path d="M100.3 480H7V180.9h93.3V480zM53.6 140.1C24 140.1 0 116.1 0 
+                        86.5S24 33 53.6 33 107.2 57 107.2 86.5 83.2 140.1 53.6 140.1zM447.9 
+                        480h-92.4V329.6c0-35.9-.7-82.1-50-82.1-50.1 0-57.8 39.1-57.8 
+                        79.6V480h-92.4V180.9h88.6v40.9h1.3c12.3-23.4 42.3-48 87.1-48 
+                        93.1 0 110.3 61.3 110.3 141V480z"/>
+                </svg>
+                </a>
+            </li>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="https://github.com/dunow0033"
+                    class="flex justify-between items-center text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">GitHub</span>
+                <svg fill="currentColor" viewBox="0 0 496 512" class="h-6 w-6">
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 
+                    3.6-2.9.3-5.2-1.3-5.2-3.3 0-2 2.3-3.6 
+                    5.2-3.6 2.9-.3 5.2 1.3 5.2 3.3zm-33.5-6.9c-.7 
+                    2 1.3 4.3 4.3 5.2 3.3.7 6.9-.3 
+                    7.6-2.3.7-2-1.3-4.3-4.3-5.2-3-.7-6.6.3-7.6 
+                    2.3zm45.2-1.6c-2.9.7-4.9 2.9-4.3 
+                    5.2.7 2 3.6 3 6.6 2.3 2.9-.7 4.9-2.9 
+                    4.3-5.2-.7-2-3.6-3-6.6-2.3zM248 
+                    8C111 8 0 119 0 256c0 110.5 69.8 
+                    204.1 166.5 237.2 12.2 2.3 16.5-5.2 
+                    16.5-11.5v-39.8c-67.7 14.6-82-32.6-82-32.6-11-28.7-26.8-36.1-26.8-36.1-21.9-15.3 
+                    1.6-15.1 1.6-15.1 24.3 1.6 37.1 24.9 
+                    37.1 24.9 21.5 36.6 56.3 26.1 
+                    70.1 19.9 2.1-15.6 8.4-26.1 
+                    15.4-32.1-54-6.1-110.8-27.1-110.8-120.6 
+                    0-26.6 9.5-48.6 24.9-65.9-2.4-6.1-10.8-30.8 
+                    2.4-64.1 0 0 20.3-6.5 66.5 25 19.3-5.4 
+                    40-8.1 60.5-8.1s41.2 2.7 60.5 
+                    8.1c46.2-31.5 66.5-25 66.5-25 
+                    13.2 33.3 4.8 58 2.4 64.1 
+                    15.4 17.3 24.9 39.3 24.9 65.9 
+                    0 93.7-56.8 114.5-110.9 
+                    120.6 8.7 7.5 16.3 22.3 
+                    16.3 45.1v66.8c0 6.3 4.3 13.8 
+                    16.5 11.5C426.2 460.1 496 
+                    366.5 496 256 496 119 385 
+                    8 248 8z"/>
+                </svg>
+                </a>
+            </li>
+             <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="mailto:bedonnoe@hotmail.com"
+                    class="flex justify-between items-center text-white hover:text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">Email</span>
+                <svg stroke="currentColor" 
+                    fill="none" 
+                    viewBox="0 0 24 24"
+                    class="w-6 h-6" 
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" 
+                        stroke-linejoin="round" 
+                        stroke-width="2" 
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                </a>
+            </li>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="#"
+                    class="flex justify-between items-center text-white hover:text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">Resume</span>
+                <svg stroke="currentColor" 
+                    fill="none" 
+                    viewBox="0 0 24 24"
+                    class="w-6 h-6" 
+                    height="30"
+                    width="30"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"></path>
+                </svg>
+                </a>
+            </li>
+        </ul>
+    </section>
+    <script>
+
+        const introArray = [];
+
+        introArray.push("Welcome", "Software Developer", "Tech Enthusiast", "Pickleball nut")
+
+        const typeWriterElement = document.querySelector("#typeWriterSpot");
+
+        let textIndex = 0;
+        let charIndex = 0;
+        let typingSpeed = 100;
+
+        // Select dom items
+        const hamburgerBtn =
+            document.querySelector(".hamburger-btn");
+
+        const menu =
+            document.querySelector(".menu");
+
+        const main =
+            document.querySelector(".main");
+
+        // Set the initial state of the menu
+        let showMenu = false;
+
+        hamburgerBtn.addEventListener("click", toggleMenu);
+
+        function toggleMenu() {
+            if (!showMenu) {
+                hamburgerBtn.classList.add("close");
+                menu.classList.add("show");
+                main.classList.add("shifted");
+                showMenu = true;
+            } else {
+                hamburgerBtn.classList.remove("close");
+                menu.classList.remove("show");
+                main.classList.remove('shifted'); 
+
+                // Reset the menu state
+                showMenu = false;
+            }
+        }
+
+        main.addEventListener("click", () => {
+            if(showMenu) {
+                hamburgerBtn.classList.remove("close");
+                menu.classList.remove("show");
+                main.classList.remove("shifted");
+                showMenu = false;
+            }
+        });
+
+    </script>
+</body>
+</html>

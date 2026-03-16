@@ -1,26 +1,408 @@
 <!DOCTYPE html>
 <html lang="en">
+    <style>
+        html, body {
+            color: white;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+        }
+
+        .main {
+            /* top: 0;
+            left: 0; */
+            width: 100%;
+            height: 100%;
+            /* background: #1f242d;; */
+            font-weight: 400;
+            transition: 0.5s ease;
+            z-index: 1000;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .showcase.active {
+            right: 300px;
+        }
+
+        /* Adding transform to the X */
+        .hamburger-btn.close {
+            transform: rotate(180deg);
+        }
+
+        .hamburger-btn.close .btn-line {
+            background: black;
+            /*visibility: visible;*/
+        }
+
+        /* Styling the hamburger button */
+        .hamburger-btn {
+            position: absolute;
+            z-index: 3000;
+            right: 35px;
+            top: 35px;
+            cursor: pointer;
+            transition: all 0.5s ease-out;
+        }
+
+        /* Styling the hamburger lines */
+        .hamburger-btn .btn-line {
+            z-index: 2000;
+            background:white;
+            margin: 0 0 5px 0;
+            width: 28px;
+            height: 3px;
+            margin: 0 0 5px 0;
+            transition: all 0.5s ease-out;
+        }
+
+        /* Styling the three lines to make it an X */
+        .hamburger-btn.close .btn-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger-btn.close .btn-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.close .btn-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .showcase header {
+            /* position: absolute; */
+            top: 0;
+            left: 0;
+            /* width: 100%; */
+            padding: 0px 100px;
+            /* z-index: 1000; */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .main.show {
+            /*transform: translateX(-300px);*/
+            right: 0;
+        }
+
+         #typeWriterSpot {
+            font-size: 34px;
+            position: fixed; /* So left/bottom take effect */
+            left: 300px;
+            bottom: 275px;
+            color: white;
+            white-space: pre;
+            
+        }
+
+        .menu {
+            position: fixed;
+            top: 0;
+            right: -300px; /* hidden offscreen */
+            width: 300px;
+            height: 100%;
+            background: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: right 0.5s ease; /* smooth sliding */
+            overflow: hidden;
+        }
+
+        .menu.show {
+            right: 0; /* slide in */
+        }
+
+        .menu ul {
+            width: 100%;
+            /*position: relative;*/
+            list-style: none;
+            text-align: center;
+        }
+
+        .menu ul li a {
+            display: inline-block;
+            /*padding: 0;
+            margin: 0; */
+            max-width: 100%;
+            text-decoration: none;
+            font-size: 24px;
+            color: #111;
+            transition: letter-spacing 0.35s ease, color 0.35s ease;
+            transition: 0.35s;
+            white-space: nowrap;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .menu ul li a:hover {
+            color: #03a9f4;
+            /*transform: scale(1.1);*/
+            letter-spacing: 6px;
+        }
+
+        /* Styling the position of the menu ic
+
+        /* Adding a transition delay 
+          to the 4 items in the 
+          navigation menu */
+        .nav-item:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .nav-item:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .nav-item:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .nav-item:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+
+        @media(max-width: 991px) {
+            .showcase
+            {
+                padding: 40px;
+            }
+        }
+
+        #typeWriterSpot::after {
+            content: "|";
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <title>Brian Donnoe</title>
-    <!-- <link rel="shortcut icon" href=""> -->
+</head>
+<body>
+
+    <div class="main bg-gradient-to-b to-gray-800 from-black w-full text-white md-h-full pt-8 pb-20 lg:px-12">
+       <!-- <article class="max-w-screen-lg p-4 mx-auto justify-center w-full h-full">-->
+             <p id="typeWriterSpot"></p>
+        
+    </div>
+
+
+
+    <!-- <div class="main">
+        <p id="typeWriterSpot"></p>
+    </div> -->
+
+     <div class="hamburger-btn">
+            <div class="btn-line"></div>
+            <div class="btn-line"></div>
+            <div class="btn-line"></div>
+        </div>
+
+    <div class="menu">
+        <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./experience.html">Experience</a></li>
+            <li><a href="./projects.html">Projects</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <section class="hidden lg:flex flex-col top-[35%] left-0 fixed">
+        <ul>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="https://www.linkedin.com/in/brian-donnoe/"
+                    class="flex justify-between items-center text-white hover:text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                    <span class="ml-2">LinkedIn</span>
+                <svg fill="currentColor" viewBox="0 0 448 512" class="h-6 w-6">
+                    <path d="M100.3 480H7V180.9h93.3V480zM53.6 140.1C24 140.1 0 116.1 0 
+                        86.5S24 33 53.6 33 107.2 57 107.2 86.5 83.2 140.1 53.6 140.1zM447.9 
+                        480h-92.4V329.6c0-35.9-.7-82.1-50-82.1-50.1 0-57.8 39.1-57.8 
+                        79.6V480h-92.4V180.9h88.6v40.9h1.3c12.3-23.4 42.3-48 87.1-48 
+                        93.1 0 110.3 61.3 110.3 141V480z"/>
+                </svg>
+                </a>
+            </li>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="https://github.com/dunow0033"
+                    class="flex justify-between items-center text-white hover:text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">GitHub</span>
+                <svg fill="currentColor" viewBox="0 0 496 512" class="h-6 w-6">
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 
+                    3.6-2.9.3-5.2-1.3-5.2-3.3 0-2 2.3-3.6 
+                    5.2-3.6 2.9-.3 5.2 1.3 5.2 3.3zm-33.5-6.9c-.7 
+                    2 1.3 4.3 4.3 5.2 3.3.7 6.9-.3 
+                    7.6-2.3.7-2-1.3-4.3-4.3-5.2-3-.7-6.6.3-7.6 
+                    2.3zm45.2-1.6c-2.9.7-4.9 2.9-4.3 
+                    5.2.7 2 3.6 3 6.6 2.3 2.9-.7 4.9-2.9 
+                    4.3-5.2-.7-2-3.6-3-6.6-2.3zM248 
+                    8C111 8 0 119 0 256c0 110.5 69.8 
+                    204.1 166.5 237.2 12.2 2.3 16.5-5.2 
+                    16.5-11.5v-39.8c-67.7 14.6-82-32.6-82-32.6-11-28.7-26.8-36.1-26.8-36.1-21.9-15.3 
+                    1.6-15.1 1.6-15.1 24.3 1.6 37.1 24.9 
+                    37.1 24.9 21.5 36.6 56.3 26.1 
+                    70.1 19.9 2.1-15.6 8.4-26.1 
+                    15.4-32.1-54-6.1-110.8-27.1-110.8-120.6 
+                    0-26.6 9.5-48.6 24.9-65.9-2.4-6.1-10.8-30.8 
+                    2.4-64.1 0 0 20.3-6.5 66.5 25 19.3-5.4 
+                    40-8.1 60.5-8.1s41.2 2.7 60.5 
+                    8.1c46.2-31.5 66.5-25 66.5-25 
+                    13.2 33.3 4.8 58 2.4 64.1 
+                    15.4 17.3 24.9 39.3 24.9 65.9 
+                    0 93.7-56.8 114.5-110.9 
+                    120.6 8.7 7.5 16.3 22.3 
+                    16.3 45.1v66.8c0 6.3 4.3 13.8 
+                    16.5 11.5C426.2 460.1 496 
+                    366.5 496 256 496 119 385 
+                    8 248 8z"/>
+                </svg>
+                </a>
+            </li>
+             <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="mailto:bedonnoe@hotmail.com"
+                    class="flex justify-between items-center text-white hover:text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">Email</span>
+                <svg stroke="currentColor" 
+                    fill="none" 
+                    viewBox="0 0 24 24"
+                    class="w-6 h-6" 
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" 
+                        stroke-linejoin="round" 
+                        stroke-width="2" 
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                </a>
+            </li>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="#"
+                    class="flex justify-between items-center text-white hover:text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">Resume</span>
+                <svg stroke="currentColor" 
+                    fill="none" 
+                    viewBox="0 0 24 24"
+                    class="w-6 h-6" 
+                    height="30"
+                    width="30"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"></path>
+                </svg>
+                </a>
+            </li>
+            </ul>
+    </section>
+</body>
+</html>
+
+<script>
+
+        const introArray = [];
+
+        introArray.push("Welcome", "Software Developer", "Tech Enthusiast", "Pickleball nut")
+
+        const typeWriterElement = document.querySelector("#typeWriterSpot");
+
+        let textIndex = 0;
+        let charIndex = 0;
+        let typingSpeed = 100;
+
+        // Select dom items
+        const hamburgerBtn =
+            document.querySelector(".hamburger-btn");
+
+        const menu =
+            document.querySelector(".menu");
+
+        const main =
+            document.querySelector(".main");
+
+        // Set the initial state of the menu
+        let showMenu = false;
+
+        hamburgerBtn.addEventListener("click", toggleMenu);
+
+        // menuToggle.addEventListener('click', () => {
+        //     menuToggle.classList.toggle('active')
+        //     showcase.classList.toggle('active')
+        // })
+
+        function toggleMenu() {
+            if (!showMenu) {
+                hamburgerBtn.classList.add("close");
+                menu.classList.add("show");
+                main.classList.add("show");
+                showMenu = true;
+            } else {
+                hamburgerBtn.classList.remove("close");
+                menu.classList.remove("show");
+
+                // Reset the menu state
+                showMenu = false;
+            }
+        }
+
+        function typeWriter() {
+            if(charIndex < introArray[textIndex].length) {
+                typeWriterElement.textContent += introArray[textIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, typingSpeed);
+            } else
+            {
+                setTimeout(() => {
+                    typeWriterElement.textContent = "";
+                    charIndex = 0;
+                    textIndex = (textIndex + 1) % introArray.length;
+                    typeWriter();
+                }, 1500);
+            }
+        }
+
+        main.addEventListener("click", () => {
+            if(showMenu) {
+                hamburgerBtn.classList.remove("close");
+                menu.classList.remove("show");
+                main.classList.remove("show");
+                showMenu = false;
+            }
+        });
+
+        typeWriter();
+    </script>
+    <!-- <link rel="shortcut icon" href="">
     <link rel="icon" href="favicon.ico" type="image/gif" sizes="16x16">
 
-    <!-- Bootstrap core CSS -->
+    Bootstrap core CSS
     <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
 
-    <!-- Custom fonts for this theme -->
+    Custom fonts for this theme
     <link href='https://fonts.googleapis.com/css?family=Roboto:400,100,100italic,300,300italic,400italic,500,500italic,700,700italic,900,900italic'
         rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Raleway:400,100,200,300,600,500,700,800,900' rel='stylesheet' type='text/css'>
 
-    <!-- Plugin CSS -->
+    <!-- Plugin CSS
     <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
     <link href="vendor/owl-carousel/owl.carousel.css" rel="stylesheet" type="text/css">
     <link href="vendor/owl-carousel/owl.theme.css" rel="stylesheet" type="text/css">
@@ -42,8 +424,39 @@
     <!-- <link href="css/vitality-turquoise.css" rel="stylesheet" type="text/css"> -->
     <!-- <link href="css/vitality-yellow.css" rel="stylesheet" type="text/css"> -->
 
-    <!-- Temporary navbar container fix -->
+    <!-- Temporary navbar container fix
     <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+        }
+
+        .masthead {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* Centers the video in the container. */
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1;        /* Puts the video behind other content. */
+            object-fit: cover;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            text-align: center;
+            padding-top: 20%;
+            font-family: Arial, sans-serif;
+        }
+
         .navbar-toggler {
             z-index: 1;
         }
@@ -59,7 +472,7 @@
 
 <body id="page-top">
 
-    <!-- Navigation -->
+    Navigation
     <nav class="navbar fixed-top navbar-toggleable-md navbar-inverse navbar-expanded" id="mainNav">
         <div class="container">
             <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive"
@@ -85,27 +498,31 @@
         </div>
     </nav>
 
-    <!-- Masthead -->
-    <header class="masthead" style="background-image: url('img/startingpic.png');">
+    <!-- Masthead
+    <div class="masthead">
+        <video autoplay muted loop id="video-bg">
+             <source src="video/MarinaBay.mp4" type="video/mp4">
+            Your browser does not support video
+        </video>
         <div class="container h-100">
             <div class="row h-100">
                 <div class="col-12 my-auto text-center text-white">
-                    <!-- <img class="masthead-img img-fluid mb-3" src="img/creative/profile.svg" alt=""> -->
+                    <!-- <img class="masthead-img img-fluid mb-3" src="img/creative/profile.svg" alt="">
                     <div class="masthead-title">Brian Donnoe</div>
                     <hr class="colored">
-                    <div class="masthead-subtitle">Web Developer - Mathematician - Programmer</div>
+                    <div class="masthead-subtitle">Software Developer</div>
                 </div>
             </div>
         </div>
         <div class="scroll-down">
-            <!-- <a class="btn page-scroll" href="#about"> -->
+            <!-- <a class="btn page-scroll" href="#about">
             <p style="color: white">Scroll down!</p>
-            <!-- <i class="fa fa-angle-down fa-fw"></i> -->
-            <!-- </a> -->
+            <!-- <i class="fa fa-angle-down fa-fw"></i>
+            <!-- </a>
         </div>
-    </header>
+    </div>
 
-    <!-- About Section -->
+    <!-- About Section
     <section class="page-section" id="about">
         <div class="container wow fadeIn">
             <div class="row">
@@ -115,8 +532,8 @@
                 <div class="col-lg-6 text-center my-auto">
                     <h1>Hi, I'm Brian Donnoe</h1>
                     <hr class="colored">
-                    <p>I am a huge lover of solving problems and using logic to get interesting work done. Hence, I love the wonderful world of programming....it's just fits my personality. I want to expand my knowledge in this area as much as possible. There are about 10 different programming languages I am interested in, including JavaScript, Java, Ruby-on-Rails, Spring, and Python.</p>
-                    <p>If you are looking for an excellent junior developer to join your team, let's connect!</p>
+                    <p>I am a huge lover of solving problems and using logic to get interesting work done. Hence, I love the wonderful world of programming....it's just fits my personality. I want to expand my knowledge in this area as much as possible. There are several different programming languages I am interested in, including C#. ASP.NET, React, SQL, JavaScript, Java, Spring, and Python.</p>
+                    <p>If you are looking for an excellent developer to join your team, let's connect!</p>
                 </div>
             </div>
     </section>
@@ -185,14 +602,14 @@
         </div>
     </section> -->
 
-    <!-- Portfolio Grid Section -->
+    <!-- Portfolio Grid Section
     <section class="page-section" id="work">
         <div class="container text-center wow fadeIn">
             <h2>Portfolio</h2>
             <hr class="colored">
             <p>Here are some projects that I've worked on recently.</p>
             <div class="portfolio-grid clearfix" id="portfolioList">
-                <!-- Grid Item 1 -->
+                <!-- Grid Item 1
                 <div class="mix" href="./img/beach_store.jpg">
                     <div class="portfolio-wrapper"><a href="https://beachtrip-9f794.firebaseapp.com/" target="_blank">
                             <img src="./img/beach_store.jpg" style="min-height: 250px;" alt=""></a>
@@ -204,7 +621,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- Grid Item 2 -->
+                <!-- Grid Item 2
                 <div class="mix" href="./img/monster.jpg">
                     <div class="portfolio-wrapper"><a href="https://codepen.io/dunow33/pen/prdwZY" target="_blank">
                             <img src="./img/monster.jpg" style="min-height: 250px;" alt=""></a>
@@ -216,7 +633,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- Grid Item 3 -->
+                <!-- Grid Item 3
                 <div class="mix" href="./img/github.jpg">
                     <div class="portfolio-wrapper"><a href="https://github.com/dunow33/jsfundamentals" target="_blank">
                             <img src="./img/github.jpg" style="min-height: 250px;" alt=""></a>
@@ -228,7 +645,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- Grid Item 5 -->
+                <!-- Grid Item 5
                 <div class="mix" href="./img/startingpic2.PNG">
                     <div class="portfolio-wrapper"><a href="https://notes-b211e.firebaseapp.com/" target="_blank">
                             <img src="./img/startingpic.png" styles="min-height: 250px;" alt=""></a>
@@ -325,7 +742,7 @@
         </div>
     </section> -->
 
-    <!-- Contact Section -->
+    <!-- Contact Section
     <section class="page-section" id="contact">
         <div class="container wow fadeIn">
             <div class="text-center">
@@ -373,18 +790,18 @@
     <!-- Block Button Call to Action -->
     <!--  <a class="btn btn-block btn-full-width" href="https://wrapbootstrap.com/theme/vitality-multipurpose-one-page-theme-WB02K3KK3">Buy Vitality Now!</a> -->
 
-    <!-- Footer -->
+    <!-- Footer
     <footer class="footer" style="background-image: url('img/agency/backgrounds/bg-header.jpg')">
         <div class="container text-center">
             <div class="row">
                 <div class="col-md-4 footer-contact-details">
                     <h4><i class="fa fa-phone"></i></h4>
-                    <p>609-937-3493</p>
+                    <p>765-685-3314</p>
                 </div>
                 <div class="col-md-4 footer-contact-details">
                     <!-- <h4><i class="fa fa-map-marker"></i> Visit</h4>
                     <p>3481 Melrose Place
-                        <br>Beverly Hills, CA 90210</p> -->
+                        <br>Beverly Hills, CA 90210</p>
                 </div>
                 <div class="col-md-4 footer-contact-details">
                     <h4><i class="fa fa-envelope"></i></h4>
@@ -407,7 +824,7 @@
     </footer>
 
     <!-- Portfolio Modals -->
-    <!-- Example Modal 1: Corresponds with Portfolio Carousel Item 1 -->
+    <!-- Example Modal 1: Corresponds with Portfolio Carousel Item 1
     <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" role="dialog" aria-hidden="true" style="background-image: url('img/agency/portfolio/carousel/bg-1.jpg')">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -435,7 +852,7 @@
                                             <!-- Modal Mockup Option 1: Single Image (Uncomment Below to Use) -->
                                             <!-- <img src="img/agency/portfolio/carousel/screen-1a.jpg" class="img-fluid" alt=""> -->
 
-                                            <!-- Modal Mockup Option 2: Carousel (Example In Use Below) -->
+                                            <!-- Modal Mockup Option 2: Carousel (Example In Use Below)
                                             <div class="mockup-carousel">
                                                 <div class="item">
                                                     <img src="img/agency/portfolio/carousel/screen-1a.jpg" class="img-fluid" alt="">
@@ -471,7 +888,7 @@
         </div>
     </div>
 
-    <!-- Example Modal 2: Corresponds with Portfolio Carousel Item 2 -->
+    <!-- Example Modal 2: Corresponds with Portfolio Carousel Item 2
     <div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" role="dialog" aria-hidden="true" style="background-image: url('img/agency/portfolio/carousel/bg-2.jpg')">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -499,7 +916,7 @@
                                             <!-- Modal Mockup Option 1: Single Image (Uncomment Below to Use) -->
                                             <!-- <img src="img/agency/portfolio/carousel/screen-2a.jpg" class="img-fluid" alt=""> -->
 
-                                            <!-- Modal Mockup Option 2: Carousel (Example In Use Below) -->
+                                            <!-- Modal Mockup Option 2: Carousel (Example In Use Below)
                                             <div class="mockup-carousel">
                                                 <div class="item">
                                                     <img src="img/agency/portfolio/carousel/screen-2a.jpg" class="img-fluid" alt="">
@@ -535,7 +952,7 @@
         </div>
     </div>
 
-    <!-- Example Modal 3: Corresponds with Portfolio Carousel Item 3 -->
+    <!-- Example Modal 3: Corresponds with Portfolio Carousel Item 3
     <div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" role="dialog" aria-hidden="true" style="background-image: url('img/agency/portfolio/carousel/bg-3.jpg')">
         <div class="modal-content">
             <div class="modal-dialog">
@@ -563,7 +980,7 @@
                                             <!-- Modal Mockup Option 1: Single Image (Uncomment Below to Use) -->
                                             <!-- <img src="img/agency/portfolio/carousel/screen-3a.jpg" class="img-fluid" alt=""> -->
 
-                                            <!-- Modal Mockup Option 2: Carousel (Example In Use Below) -->
+                                            <!-- Modal Mockup Option 2: Carousel (Example In Use Below)
                                             <div class="mockup-carousel">
                                                 <div class="item">
                                                     <img src="img/agency/portfolio/carousel/screen-3a.jpg" class="img-fluid" alt="">
@@ -599,7 +1016,7 @@
         </div>
     </div>
 
-    <!-- Example Modal 4: Corresponds with Portfolio Carousel Item 4 -->
+    <!-- Example Modal 4: Corresponds with Portfolio Carousel Item 4
     <div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" role="dialog" aria-hidden="true" style="background-image: url('img/agency/portfolio/carousel/bg-4.jpg')">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -624,7 +1041,7 @@
                                     <div class="device">
                                         <div class="screen">
 
-                                            <!-- Modal Mockup Option 1: Single Image (Example In Use Below) -->
+                                            <!-- Modal Mockup Option 1: Single Image (Example In Use Below)
                                             <img src="img/agency/portfolio/carousel/screen-4.jpg" class="img-fluid" alt="">
 
                                             <!-- Modal Mockup Option 2: Carousel (Uncomment Below to Use) -->
@@ -638,7 +1055,7 @@
                                             <div class="item">
                                                 <img src="img/agency/portfolio/carousel/screen-3a.jpg" class="img-fluid" alt="">
                                             </div>
-                                        </div> -->
+                                        </div>
 
                                         </div>
                                     </div>
@@ -663,12 +1080,12 @@
         </div>
     </div>
 
-    <!-- Bootstrap core JavaScript -->
+    <!-- Bootstrap core JavaScript
     <script src="vendor/jquery/jquery.min.js"></script>
     <script src="vendor/tether/tether.min.js"></script>
     <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
 
-    <!-- Plugin JavaScript -->
+    <!-- Plugin JavaScript
     <script src="vendor/jquery.easing/jquery.easing.min.js"></script>
     <script src="vendor/owl-carousel/owl.carousel.js"></script>
     <script src="vendor/magnific-popup/jquery.magnific-popup.min.js"></script>
@@ -677,13 +1094,13 @@
     <script src="vendor/wowjs/wow.min.js"></script>
 
     <!-- Contact form JavaScript -->
-    <!-- <script src="js/contact_me.js"></script> -->
+    <!-- <script src="js/contact_me.js"></script>
     <script src="js/jqBootstrapValidation.js"></script>
 
-    <!-- Custom scripts for this theme -->
+    <!-- Custom scripts for this theme
     <script src="js/vitality.js"></script>
     <script src="js/vitality-mixitup.js"></script>
 
 </body>
 
-</html>
+</html> -->

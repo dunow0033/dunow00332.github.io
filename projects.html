@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        html, body {
+            color: white;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+        }
+
+        .main {
+            width: 100%;
+            height: 100%;
+            font-weight: 400;
+            transition: 0.5s ease;
+            align-items: center;
+            justify-content: center;
+            display: block;
+        }
+
+        .showcase.active {
+            right: 300px;
+        }
+
+        /* Adding transform to the X */
+        .hamburger-btn.close {
+            transform: rotate(180deg);
+        }
+
+        .hamburger-btn.close .btn-line {
+            background: black;
+        }
+
+        /* Styling the hamburger button */
+        .hamburger-btn {
+            position: fixed;
+            z-index: 3000;
+            right: 35px;
+            top: 35px;
+            cursor: pointer;
+            transition: all 0.5s ease-out;
+        }
+
+        /* Styling the hamburger lines */
+        .hamburger-btn .btn-line {
+            z-index: 2000;
+            background:white;
+            margin: 0 0 5px 0;
+            width: 28px;
+            height: 3px;
+            margin: 0 0 5px 0;
+            transition: all 0.5s ease-out;
+        }
+
+        /* Styling the three lines to make it an X */
+        .hamburger-btn.close .btn-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger-btn.close .btn-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.close .btn-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .showcase header {
+            top: 0;
+            left: 0;
+            padding: 0px 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .main.show {
+            right: 0;
+        }
+
+         #typeWriterSpot {
+            font-size: 34px;
+            position: fixed; /* So left/bottom take effect */
+            left: 300px;
+            bottom: 275px;
+            color: white;
+            white-space: pre;
+            
+        }
+
+        .menu {
+            position: fixed;
+            top: 0;
+            right: -300px; /* hidden offscreen */
+            width: 300px;
+            height: 100%;
+            background: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: right 0.5s ease; /* smooth sliding */
+            overflow: hidden;
+        }
+
+        .menu.show {
+            right: 0; /* slide in */
+        }
+
+        .menu ul {
+            width: 100%;
+            list-style: none;
+            text-align: center;
+        }
+
+        .menu ul li a {
+            display: inline-block;
+            max-width: 100%;
+            text-decoration: none;
+            font-size: 24px;
+            color: #111;
+            transition: letter-spacing 0.35s ease, color 0.35s ease;
+            transition: 0.35s;
+            white-space: nowrap;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .menu ul li a:hover {
+            color: #03a9f4;
+            letter-spacing: 6px;
+        }
+
+        /* Styling the position of the menu ic
+
+        /* Adding a transition delay 
+          to the 4 items in the 
+          navigation menu */
+        .nav-item:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .nav-item:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .nav-item:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .nav-item:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+
+        .projects-intro {
+            display: block;
+            background: #0ef;
+            color: #111; 
+            min-height: 400px;
+            max-width: 75%;
+            padding: 25px; 
+            margin: 40px auto;
+            border-radius: 8px;
+            /* margin-bottom: 20px; */    
+        }
+
+    .project-card {
+        display: block;
+        background: #0ef;
+        color: #111;        
+        margin-bottom: 40px auto;    /* adds space between cards */
+        padding: 20px;
+        border: 1px solid #0ef; /* just an example */
+        border-radius: 10px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+        padding: 20px;
+        max-width: 600px;
+        margin: 20px auto;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+        /*transform: translateY(-8px);*/
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .jump {
+        transition: transform 0.3s ease-out;
+    }
+
+    .jump:hover {
+        transform: translateY(-3px);
+    }
+
+    .card-content h3 {
+        margin: 0 0 10px;
+        color: #0ef;
+    }
+
+    .card-content p {
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    </style>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <title>Brian Donnoe - Contact</title>
+</head>
+<body>
+    <div class="main">
+        
+    <!--<section class="min-h-screen bg-gradient-to-b from-gray-800 to-black flex items-center justify-center text-white">-->
+    <section class="py-20 bg-gradient-to-b from-gray-800 to-black flex items-center justify-center text-white">
+        <div class="projects-intro text-3l font-bold" data-aos="fade-down" data-aos-delay="300">
+            <p>Here’s a look at the projects I’ve worked on. They showcase not just the technologies I use, but also the way I approach 
+                building solutions that are practical and impactful.</p>
+            <p>These projects bring together creativity and code. 
+                From backend logic to user-friendly design, each one represents a step in my journey as a software engineer.</p>
+                <p>Whether it’s crafting seamless user experiences, designing scalable backend systems, or 
+                    bridging the gap between idea and implementation, each project reflects my commitment to impact, quality, and creativity.</p>
+                    <p>These examples highlight the approach I take to every engagement: understanding your goals, solving real problems, 
+                        and delivering results that matter—whether you’re a client seeking a freelance partner or a company evaluating a software engineer.</p>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gradient-to-b from-black to-gray-800 flex items-center justify-center text-white">
+        <div class="w-3/5">
+            <div class="project-card bg-zinc-900 rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">
+                <h3 class="text-xl font-bold text-white mb-4">Book Store</h3>
+                    <p class="mb-2 text-gray-300">Enables admins to create, update, and delete products, companies, and users.  Allows for registration and logging in and 
+                        out.  Users may purchase items; authentication, authorization, and validations are all implemented.  Razor pages are 
+                        used, and repository pattern is used in the architecture for database interaction. </p>
+                    <p class="mb-4 text-gray-300">Uses C#, ASP.NET Razor pages, Entity Framework...</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="px-4 py-2 bg-gray-700 text-white rounded jump" 
+                                    target="_blank"
+                                    aria-label="Github"><i class="fab fa-github"></i></a>
+                        <a href="#" class="px-4 py-2 bg-blue-600 text-white rounded jump">Demo video</a>
+                    </div>
+            </div>
+            </div>
+            </section>
+
+    <section class="py-20 bg-gradient-to-b from-gray-800 to-black flex items-center justify-center text-white">
+        <div class="w-3/5">
+            <div class="project-card bg-zinc-900 rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">
+                <h3 class="text-xl font-bold text-white mb-4">Blog</h3>
+                <p class="mb-2 text-gray-300">Enables admins to create, update, and delete blogs and tags.  Allows for registration and logging in and out.  Users may 
+                    comment on blogs and like blogs. Authentication, authorization, and validations are all implemented.  Repository pattern is 
+                    used in the architecture for database interaction.</p>
+                <p class="mb-4 text-gray-300">Uses C#, ASP.NET Core MVC, Entity Framework, SQL Server, JavaScript, and Bootstrap</p>
+                <div class="flex gap-4">
+                    <a href="#" class="px-4 py-2 bg-gray-700 text-white rounded jump" 
+                                target="_blank"
+                                aria-label="Github"><i class="fab fa-github"></i></a>
+                    <a href="#" class="px-4 py-2 bg-blue-600 text-white rounded jump">Demo video</a>    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gradient-to-b from-black to-gray-800 flex items-center justify-center text-white">
+        <div class="w-3/5">
+            <div class="project-card bg-zinc-900 rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">
+                <h3 class="text-xl font-bold text-white mb-4">Movies</h3>
+                <p class="mb-2 text-gray-300">Enables users to create, update, and delete movies.  From the home screen, users can filter movies based on genre or 
+                    title.  Repository pattern is used for database interaction.</p>
+                <p class="mb-4 text-gray-300">Uses C#, ASP.NET Core MVC, Entity Framework, SQL Server, Bootstrap, JavaScript, and LINQ.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="px-4 py-2 bg-gray-700 text-white rounded jump" 
+                                target="_blank"
+                                aria-label="Github"><i class="fab fa-github"></i></a>
+                    <a href="#" class="px-4 py-2 bg-blue-600 text-white rounded jump">Demo video</a>    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gradient-to-b from-gray-800 to-black flex items-center justify-center text-white">
+        <div class="w-3/5">
+            <div class="project-card bg-zinc-900 rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">
+                <h3 class="text-xl font-bold text-white mb-4">Friends Manager</h3>
+                <p class="mb-2 text-gray-300">Enables users to create, edit and delete friends and friendship categories, and determine how much contact they want to 
+                    have with their friends. </p>
+                <p class="mb-4 text-gray-300">Uses React, Redux, C#, ASP.NET Core Web API, Entity Framework, and SQL Server</p>
+                <div class="flex gap-4">
+                    <a href="#" class="px-4 py-2 bg-gray-700 text-white rounded jump" 
+                                target="_blank"
+                                aria-label="Github"><i class="fab fa-github"></i></a>
+                    <a href="#" class="px-4 py-2 bg-blue-600 text-white rounded jump">Demo video</a>    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gradient-to-b from-black to-gray-800 items-center justify-center text-white">
+
+    <a href="./contact.html">
+        <button class="group text-white bg-cyan-600 mt-6 mx-auto px-6 py-3 my-2 flex items-center rounded-md accent-color cursor-pointer">Contact Me!<span class="group-hover:rotate-90 duration-300 pl-1">
+                    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16" class="ml-1" height="20" width="20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z">
+
+                            </path>
+                        </svg>
+            </span>
+        </button>
+    </a>            
+                     
+            <div class="flex justify-center">
+                <a href="mailto:bedonnoe@hotmail.com"
+                class="inline-block text-center text-lg text-white mt-3 ml-200 hover:text-cyan-400 transition">bedonnoe@hotmail.com</a>
+            </div>
+            </section>
+</div>
+
+
+
+     <div class="hamburger-btn">
+            <div class="btn-line"></div>
+            <div class="btn-line"></div>
+            <div class="btn-line"></div>
+        </div>
+
+    <div class="menu">
+         <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./experience.html">Experience</a></li>
+            <li><a href="./projects.html">Projects</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- <script src="https://smtpjs.com/v3/smtp.js">
+    </script> -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+
+
+        // Select dom items
+        const hamburgerBtn =
+            document.querySelector(".hamburger-btn");
+
+        const menu =
+            document.querySelector(".menu");
+
+        const main =
+            document.querySelector(".main");
+
+        // Set the initial state of the menu
+        let showMenu = false;
+
+        hamburgerBtn.addEventListener("click", toggleMenu);
+
+        function toggleMenu() {
+            if (!showMenu) {
+                hamburgerBtn.classList.add("close");
+                menu.classList.add("show");
+                main.classList.add("show");
+                showMenu = true;
+            } else {
+                hamburgerBtn.classList.remove("close");
+                menu.classList.remove("show");
+
+                // Reset the menu state
+                showMenu = false;
+            }
+        }
+
+    main.addEventListener("click", () => {
+            if(showMenu) {
+                hamburgerBtn.classList.remove("close");
+                menu.classList.remove("show");
+                main.classList.remove("show");
+                showMenu = false;
+            }
+        });
+
+        </script>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 2000, // animation duration in ms
+    once: true,     // whether animation should happen only once
+  });
+</script>
+
+ <section class="hidden lg:flex flex-col top-[35%] left-0 fixed">
+        <ul>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="https://www.linkedin.com/in/brian-donnoe/"
+                    class="flex justify-between items-center text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                    <span class="ml-2">LinkedIn</span>
+                <svg fill="currentColor" viewBox="0 0 448 512" class="h-6 w-6">
+                    <path d="M100.3 480H7V180.9h93.3V480zM53.6 140.1C24 140.1 0 116.1 0 
+                        86.5S24 33 53.6 33 107.2 57 107.2 86.5 83.2 140.1 53.6 140.1zM447.9 
+                        480h-92.4V329.6c0-35.9-.7-82.1-50-82.1-50.1 0-57.8 39.1-57.8 
+                        79.6V480h-92.4V180.9h88.6v40.9h1.3c12.3-23.4 42.3-48 87.1-48 
+                        93.1 0 110.3 61.3 110.3 141V480z"/>
+                </svg>
+                </a>
+            </li>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="https://github.com/dunow0033"
+                    class="flex justify-between items-center text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">GitHub</span>
+                <svg fill="currentColor" viewBox="0 0 496 512" class="h-6 w-6">
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 
+                    3.6-2.9.3-5.2-1.3-5.2-3.3 0-2 2.3-3.6 
+                    5.2-3.6 2.9-.3 5.2 1.3 5.2 3.3zm-33.5-6.9c-.7 
+                    2 1.3 4.3 4.3 5.2 3.3.7 6.9-.3 
+                    7.6-2.3.7-2-1.3-4.3-4.3-5.2-3-.7-6.6.3-7.6 
+                    2.3zm45.2-1.6c-2.9.7-4.9 2.9-4.3 
+                    5.2.7 2 3.6 3 6.6 2.3 2.9-.7 4.9-2.9 
+                    4.3-5.2-.7-2-3.6-3-6.6-2.3zM248 
+                    8C111 8 0 119 0 256c0 110.5 69.8 
+                    204.1 166.5 237.2 12.2 2.3 16.5-5.2 
+                    16.5-11.5v-39.8c-67.7 14.6-82-32.6-82-32.6-11-28.7-26.8-36.1-26.8-36.1-21.9-15.3 
+                    1.6-15.1 1.6-15.1 24.3 1.6 37.1 24.9 
+                    37.1 24.9 21.5 36.6 56.3 26.1 
+                    70.1 19.9 2.1-15.6 8.4-26.1 
+                    15.4-32.1-54-6.1-110.8-27.1-110.8-120.6 
+                    0-26.6 9.5-48.6 24.9-65.9-2.4-6.1-10.8-30.8 
+                    2.4-64.1 0 0 20.3-6.5 66.5 25 19.3-5.4 
+                    40-8.1 60.5-8.1s41.2 2.7 60.5 
+                    8.1c46.2-31.5 66.5-25 66.5-25 
+                    13.2 33.3 4.8 58 2.4 64.1 
+                    15.4 17.3 24.9 39.3 24.9 65.9 
+                    0 93.7-56.8 114.5-110.9 
+                    120.6 8.7 7.5 16.3 22.3 
+                    16.3 45.1v66.8c0 6.3 4.3 13.8 
+                    16.5 11.5C426.2 460.1 496 
+                    366.5 496 256 496 119 385 
+                    8 248 8z"/>
+                </svg>
+                </a>
+            </li>
+             <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="mailto:bedonnoe@hotmail.com"
+                    class="flex justify-between items-center text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">Email</span>
+                <svg stroke="currentColor" 
+                    fill="none" 
+                    viewBox="0 0 24 24"
+                    class="w-6 h-6" 
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" 
+                        stroke-linejoin="round" 
+                        stroke-width="2" 
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                </a>
+            </li>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="#"
+                    class="flex justify-between items-center text-white hover:text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">Resume</span>
+                <svg stroke="currentColor" 
+                    fill="none" 
+                    viewBox="0 0 24 24"
+                    class="w-6 h-6" 
+                    height="30"
+                    width="30"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"></path>
+                </svg>
+                </a>
+            </li>
+            </ul>
+    </section>
+</body>
+</html>

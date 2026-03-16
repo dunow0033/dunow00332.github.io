@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        html, body {
+            color: white;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+        }
+
+        /*.main {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1f242d;;
+            font-weight: 400;
+            transition: 0.5s ease;
+            /*z-index: 1000;*/
+
+            display: block;
+            /* align-items: center;
+            justify-content: center;
+        }*/
+
+       .main {
+            width: 100%;
+            height: 100%;
+            font-weight: 400;
+            transition: 0.5s ease;
+            align-items: center;
+            justify-content: center;
+            display: block;
+        }
+        /* .toggle {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            background: url('menu.png');
+            background-repeat: no-repeat;
+            background-size: 30px;
+            background-position: center;
+            cursor: pointer;
+        } */
+
+        /* .showcase header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px 100px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        } */
+
+        .showcase.active {
+            right: 300px;
+        }
+
+        /* .hamburger-btn .btn-line {
+            /*position: absolute;*/
+            
+            /* top: 35px;
+            right: 35px; */
+            /*width: 100%;*/
+            /*opacity: 0.9;*/
+            /*visibility: hidden;*/
+            /* transition: all 0.5s ease-out;
+        } */
+
+        /* Adding transform to the X */
+        .hamburger-btn.close {
+            transform: rotate(180deg);
+        }
+
+        .hamburger-btn.close .btn-line {
+            background: black;
+            /*visibility: visible;*/
+        }
+
+        /* Styling the hamburger button */
+        .hamburger-btn {
+            position: absolute;
+            z-index: 3000;
+            right: 35px;
+            top: 35px;
+            cursor: pointer;
+            transition: all 0.5s ease-out;
+        }
+
+        /* Styling the hamburger lines */
+        .hamburger-btn .btn-line {
+            z-index: 2000;
+            background:white;
+            margin: 0 0 5px 0;
+            width: 28px;
+            height: 3px;
+            margin: 0 0 5px 0;
+            transition: all 0.5s ease-out;
+        }
+
+        /* Styling the three lines to make it an X */
+        .hamburger-btn.close .btn-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger-btn.close .btn-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.close .btn-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .showcase header {
+            /* position: absolute; */
+            top: 0;
+            left: 0;
+            /* width: 100%; */
+            padding: 0px 100px;
+            /* z-index: 1000; */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .main.show {
+            /*transform: translateX(-300px);*/
+            right: 0;
+        }
+
+        /* .menu1 {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu1 ul {
+            position: relative;
+            list-style: none;
+        }
+
+        .menu1 ul li a {
+            text-decoration: none;
+            font-size: 24px;
+            color: #111;
+        }
+
+        .menu1 ul li a:hover {
+            color: #111;
+        } */
+
+         #typeWriterSpot {
+            font-size: 34px;
+            position: fixed; /* So left/bottom take effect */
+            left: 300px;
+            bottom: 275px;
+            color: white;
+            white-space: pre;
+            
+        }
+
+        .menu {
+            position: fixed;
+            top: 0;
+            right: -300px; /* hidden offscreen */
+            width: 300px;
+            height: 100%;
+            background: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: right 0.5s ease; /* smooth sliding */
+            overflow: hidden;
+        }
+
+        .menu.show {
+            right: 0; /* slide in */
+        }
+
+        /* .menu {
+            display: none;
+        } */
+
+        /* .menu.show {
+            display: block;
+
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        } */
+
+        .menu ul {
+            width: 100%;
+            /*position: relative;*/
+            list-style: none;
+            text-align: center;
+
+            /* padding: 0;
+    margin: 0; */
+        }
+
+        .menu ul li a {
+            display: inline-block;
+            /*padding: 0;
+            margin: 0; */
+            max-width: 100%;
+            text-decoration: none;
+            font-size: 24px;
+            color: #111;
+            transition: letter-spacing 0.35s ease, color 0.35s ease;
+            transition: 0.35s;
+            white-space: nowrap;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .menu ul li a:hover {
+            color: #03a9f4;
+            /*transform: scale(1.1);*/
+            letter-spacing: 6px;
+        }
+
+        /* Styling the position of the menu ic
+
+        /* Adding a transition delay 
+          to the 4 items in the 
+          navigation menu */
+        .nav-item:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .nav-item:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .nav-item:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .nav-item:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+    </style>
+    <link rel="stylesheet" href="css/style.css">
+      <script src="https://cdn.tailwindcss.com"></script>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Brian Donnoe - Contact</title>
+</head>
+<body>
+    <div class="main">
+    <section class="contact">
+        <h2>Let's Talk - Contact Me!</h2>
+
+        <form action="#" id="contactForm">
+            <div class="input-box">
+                <div class="input-field field">
+                    <input type="text" placeholder="Full Name" id="name" name="name" class="item" autocomplete="off" />
+                    <div class="error-txt">Full Name can't be blank</div>
+                </div>
+                <div class="input-field field">
+                    <input type="text" placeholder="Subject" id="subject" name="subject" class="item" autocomplete="off" />
+                </div>
+            </div>
+             <div class="input-box single">
+                <div class="input-field field">
+                    <input type="text" placeholder="Email Address" id="email" name="email" class="item" autocomplete="off" />
+                    <div class="error-txt email">Email address can't be blank</div>
+                </div>
+            </div>
+                            
+            <div class="input-box single">
+                <div class="input-field field">
+                    <textarea name="message" id="message" name="message" cols="60" rows="10" 
+                    placeholder="Your Message" class="item" 
+                    autocomplete="off"></textarea>
+                    <div class="error-txt">Message can't be blank</div>
+                </div>
+            </div>
+
+             <div class="input-box single">
+                <button type="submit">Send Message</button>
+            </div>
+        </form>
+    </section>
+    </div>
+
+     <div class="hamburger-btn">
+            <div class="btn-line"></div>
+            <div class="btn-line"></div>
+            <div class="btn-line"></div>
+        </div>
+
+    <div class="menu">
+         <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./experience.html">Experience</a></li>
+            <li><a href="./projects.html">Projects</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- <script src="https://smtpjs.com/v3/smtp.js">
+    </script> -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/contact.js"></script>
+    <script>
+
+
+        // Select dom items
+        const hamburgerBtn =
+            document.querySelector(".hamburger-btn");
+
+        const menu =
+            document.querySelector(".menu");
+
+        const main =
+            document.querySelector(".main");
+
+        // const menuNav =
+        //     document.querySelector(".menu-nav");
+
+        // const menuBranding =
+        //     document.querySelector(".menu-branding");
+
+        // const navItems =
+        //     document.querySelectorAll(".nav-item");
+
+        // Set the initial state of the menu
+        let showMenu = false;
+
+        hamburgerBtn.addEventListener("click", toggleMenu);
+
+        // menuToggle.addEventListener('click', () => {
+        //     menuToggle.classList.toggle('active')
+        //     showcase.classList.toggle('active')
+        // })
+
+        function toggleMenu() {
+            if (!showMenu) {
+                hamburgerBtn.classList.add("close");
+                menu.classList.add("show");
+                main.classList.add("show");
+                showMenu = true;
+            } else {
+                hamburgerBtn.classList.remove("close");
+                menu.classList.remove("show");
+                // menuNav.classList.remove("show");
+                // menuBranding.classList.remove("show");
+                // navItems.forEach((item) =>
+                //     item.classList.remove("show"));
+
+                // Reset the menu state
+                showMenu = false;
+            }
+        }
+
+
+        main.addEventListener("click", () => {
+            if(showMenu) {
+                hamburgerBtn.classList.remove("close");
+                menu.classList.remove("show");
+                main.classList.remove("show");
+                showMenu = false;
+            }
+        });
+
+        
+    </script>
+
+    <section class="hidden lg:flex flex-col top-[35%] left-0 fixed">
+        <ul>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="https://www.linkedin.com/in/brian-donnoe/"
+                    class="flex justify-between items-center text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                    <span class="ml-2">LinkedIn</span>
+                <svg fill="currentColor" viewBox="0 0 448 512" class="h-6 w-6">
+                    <path d="M100.3 480H7V180.9h93.3V480zM53.6 140.1C24 140.1 0 116.1 0 
+                        86.5S24 33 53.6 33 107.2 57 107.2 86.5 83.2 140.1 53.6 140.1zM447.9 
+                        480h-92.4V329.6c0-35.9-.7-82.1-50-82.1-50.1 0-57.8 39.1-57.8 
+                        79.6V480h-92.4V180.9h88.6v40.9h1.3c12.3-23.4 42.3-48 87.1-48 
+                        93.1 0 110.3 61.3 110.3 141V480z"/>
+                </svg>
+                </a>
+            </li>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="https://github.com/dunow0033"
+                    class="flex justify-between items-center text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">GitHub</span>
+                <svg fill="currentColor" viewBox="0 0 496 512" class="h-6 w-6">
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 
+                    3.6-2.9.3-5.2-1.3-5.2-3.3 0-2 2.3-3.6 
+                    5.2-3.6 2.9-.3 5.2 1.3 5.2 3.3zm-33.5-6.9c-.7 
+                    2 1.3 4.3 4.3 5.2 3.3.7 6.9-.3 
+                    7.6-2.3.7-2-1.3-4.3-4.3-5.2-3-.7-6.6.3-7.6 
+                    2.3zm45.2-1.6c-2.9.7-4.9 2.9-4.3 
+                    5.2.7 2 3.6 3 6.6 2.3 2.9-.7 4.9-2.9 
+                    4.3-5.2-.7-2-3.6-3-6.6-2.3zM248 
+                    8C111 8 0 119 0 256c0 110.5 69.8 
+                    204.1 166.5 237.2 12.2 2.3 16.5-5.2 
+                    16.5-11.5v-39.8c-67.7 14.6-82-32.6-82-32.6-11-28.7-26.8-36.1-26.8-36.1-21.9-15.3 
+                    1.6-15.1 1.6-15.1 24.3 1.6 37.1 24.9 
+                    37.1 24.9 21.5 36.6 56.3 26.1 
+                    70.1 19.9 2.1-15.6 8.4-26.1 
+                    15.4-32.1-54-6.1-110.8-27.1-110.8-120.6 
+                    0-26.6 9.5-48.6 24.9-65.9-2.4-6.1-10.8-30.8 
+                    2.4-64.1 0 0 20.3-6.5 66.5 25 19.3-5.4 
+                    40-8.1 60.5-8.1s41.2 2.7 60.5 
+                    8.1c46.2-31.5 66.5-25 66.5-25 
+                    13.2 33.3 4.8 58 2.4 64.1 
+                    15.4 17.3 24.9 39.3 24.9 65.9 
+                    0 93.7-56.8 114.5-110.9 
+                    120.6 8.7 7.5 16.3 22.3 
+                    16.3 45.1v66.8c0 6.3 4.3 13.8 
+                    16.5 11.5C426.2 460.1 496 
+                    366.5 496 256 496 119 385 
+                    8 248 8z"/>
+                </svg>
+                </a>
+            </li>
+             <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="mailto:bedonnoe@hotmail.com"
+                    class="flex justify-between items-center text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">Email</span>
+                <svg stroke="currentColor" 
+                    fill="none" 
+                    viewBox="0 0 24 24"
+                    class="w-6 h-6" 
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" 
+                        stroke-linejoin="round" 
+                        stroke-width="2" 
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                </a>
+            </li>
+            <li class="flex justify-between items-center w-40 h-12 px-3 bg-cyan-600 ml-[-100px] hover:ml-[-1px] hover:rounded-md duration-300">
+                <a href="#"
+                    class="flex justify-between items-center text-white hover:text-white w-full"
+                    target="_blank"
+                    rel="noreferrer">
+                <span class="ml-2">Resume</span>
+                <svg stroke="currentColor" 
+                    fill="none" 
+                    viewBox="0 0 24 24"
+                    class="w-6 h-6" 
+                    height="30"
+                    width="30"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"></path>
+                </svg>
+                </a>
+            </li>
+            </ul>
+    </section>
+</body>
+</html>
