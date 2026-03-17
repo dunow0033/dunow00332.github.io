@@ -9,6 +9,12 @@
             width: 100%;
         }
 
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
         .main {
             width: 100%;
             height: 100%;
@@ -152,7 +158,7 @@
             transition-delay: 0.4s;
         }
 
-        .projects-intro {
+        /* .projects-intro {
             display: block;
             background: #0ef;
             color: #111; 
@@ -161,8 +167,42 @@
             padding: 25px; 
             margin: 40px auto;
             border-radius: 8px;
-            /* margin-bottom: 20px; */    
+              
+        } */
+
+        .projects-intro {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            position: relative;
+            padding: 2.5rem;
+            border-radius: 8px;
+            background-color: var(--color-black);   
         }
+
+        
+
+/* .projects-intro::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-red), var(--color-accent));
+    border-radius: 8px 8px 0 0;
+} */
+
+.projects-intro p {
+    color: var(--color-light-gray);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+}
+
+.projects-intro p:last-child {
+    margin-bottom: 0;
+}
 
     .project-card {
         display: block;
@@ -221,20 +261,26 @@
 </head>
 <body>
     <div class="main">
-        
-    <!--<section class="min-h-screen bg-gradient-to-b from-gray-800 to-black flex items-center justify-center text-white">-->
-    <section class="py-20 bg-gradient-to-b from-gray-800 to-black flex items-center justify-center text-white">
-        <div class="projects-intro text-3l font-bold" data-aos="fade-down" data-aos-delay="300">
-            <p>Here’s a look at the projects I’ve worked on. They showcase not just the technologies I use, but also the way I approach 
-                building solutions that are practical and impactful.</p>
-            <p>These projects bring together creativity and code. 
-                From backend logic to user-friendly design, each one represents a step in my journey as a software engineer.</p>
-                <p>Whether it’s crafting seamless user experiences, designing scalable backend systems, or 
-                    bridging the gap between idea and implementation, each project reflects my commitment to impact, quality, and creativity.</p>
-                    <p>These examples highlight the approach I take to every engagement: understanding your goals, solving real problems, 
-                        and delivering results that matter—whether you’re a client seeking a freelance partner or a company evaluating a software engineer.</p>
+
+    <section id="projects" class="pt-0 pb-20 bg-gradient-to-b from-gray-800 to-black flex items-center justify-center text-white">
+        <div style="margin-top: 100px; margin-bottom: 50px; padding-left: 2rem;">
+            <p class="text-4xl font-bold inline border-b-4 border-gray-500">Projects</p>
         </div>
-    </section>
+
+        <div class="projects-intro" data-aos="fade-up" data-aos-delay="200">
+            <p>Here's a look at the projects I've worked on — each one a reflection of how I approach 
+            building solutions that are <span style="color: #ffa500;">practical, impactful, and well-crafted.</span></p>
+            
+            <p>From backend logic to user-friendly design, these projects bring together creativity and code. 
+            Whether it's crafting seamless user experiences, designing scalable backend systems, or 
+            bridging the gap between idea and implementation — each one represents a step in my journey.</p>
+
+            <p>These examples highlight the approach I take to every engagement: 
+            <span style="color: #dc143c;">understanding your goals, solving real problems, 
+            and delivering results that matter</span> — whether you're a client seeking a freelance 
+            partner or a company evaluating a software engineer.</p>
+        </div>
+</section>
 
     <section class="py-20 bg-gradient-to-b from-black to-gray-800 flex items-center justify-center text-white">
         <div class="w-3/5">
